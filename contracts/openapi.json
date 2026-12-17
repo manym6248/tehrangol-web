@@ -1,0 +1,37 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "TehranGol demo API", "version": "0.1.0" },
+  "paths": {
+    "/api/products": {
+      "get": {
+        "operationId": "listProducts",
+        "responses": {
+          "200": {
+            "description": "Demo products",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Product" } }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Product": {
+        "type": "object",
+        "required": ["id", "title", "category", "description", "price", "image"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "category": { "type": "string", "enum": ["عاشقانه", "تولد", "تبریک"] },
+          "description": { "type": "string" },
+          "price": { "type": "integer", "minimum": 0, "description": "Price in toman" },
+          "image": { "type": "string" }
+        }
+      }
+    }
+  }
+}
